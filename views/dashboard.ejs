@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Travel Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: #667eea;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      text-decoration: none;
+      color: #666;
+      font-weight: 600;
+      transition: color 0.3s;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .navbar-links a:hover {
+      color: #667eea;
+      background: #f0f0f0;
+    }
+
+    .navbar-user {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .welcome-section {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .welcome-section h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .welcome-section p {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      border-radius: 10px;
+      color: white;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      animation: slideUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .features-section {
+      margin-top: 30px;
+    }
+
+    .features-title {
+      font-size: 28px;
+      color: white;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .features-grid .feature-card {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .features-grid .feature-card:nth-child(1) { animation-delay: 0.5s; }
+    .features-grid .feature-card:nth-child(2) { animation-delay: 0.6s; }
+    .features-grid .feature-card:nth-child(3) { animation-delay: 0.7s; }
+    .features-grid .feature-card:nth-child(4) { animation-delay: 0.8s; }
+    .features-grid .feature-card:nth-child(5) { animation-delay: 0.9s; }
+    .features-grid .feature-card:nth-child(6) { animation-delay: 1s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.25);
+      background: linear-gradient(135deg, #f8f9ff 0%, #f5f7ff 100%);
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+      transition: transform 0.3s ease;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .feature-card:nth-child(1) .feature-icon { animation-delay: 0s; }
+    .feature-card:nth-child(2) .feature-icon { animation-delay: 0.1s; }
+    .feature-card:nth-child(3) .feature-icon { animation-delay: 0.2s; }
+    .feature-card:nth-child(4) .feature-icon { animation-delay: 0.3s; }
+    .feature-card:nth-child(5) .feature-icon { animation-delay: 0.4s; }
+    .feature-card:nth-child(6) .feature-icon { animation-delay: 0.5s; }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.3s;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #f5f5f5;
+    }
+
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #e53e3e;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-features h2 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 20px;
+      animation: slideInLeft 0.6s ease;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .ai-card {
+      background: linear-gradient(135deg, #f5f5f5 0%, #e9e9e9 100%);
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .ai-card:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transform: translateX(10px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .ai-card:hover h4 {
+      color: white;
+    }
+
+    .ai-card:hover p,
+    .ai-card:hover ul {
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .ai-card h4 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .ai-card p {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .ai-card ul {
+      transition: color 0.3s;
+    }
+
+    .feature-badge {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 5px;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      margin-top: 40px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: white;
+      margin-top: 50px;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-content {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px 20px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-section {
+        padding: 20px;
+      }
+
+      .welcome-section h1 {
+        font-size: 24px;
+      }
+
+      .features-title {
+        font-size: 22px;
+      }
+    }
+
+    .quick-actions-container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      animation: slideInUp 0.6s ease;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quick-actions-container .btn {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .ai-features {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      animation: slideInUp 0.7s ease;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .ai-grid .ai-card {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .ai-grid .ai-card:nth-child(1) { animation-delay: 1.1s; }
+    .ai-grid .ai-card:nth-child(2) { animation-delay: 1.2s; }
+    .ai-grid .ai-card:nth-child(3) { animation-delay: 1.3s; }
+    .ai-grid .ai-card:nth-child(4) { animation-delay: 1.4s; }
+    .ai-grid .ai-card:nth-child(5) { animation-delay: 1.5s; }
+    .ai-grid .ai-card:nth-child(6) { animation-delay: 1.6s; }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="/" class="navbar-brand">🌍 Travel Tracker</a>
+      <div class="navbar-links">
+        <a href="/">Track Countries</a>
+        <a href="/travel-guide">Explore Destinations</a>
+        <a href="#features">Features</a>
+      </div>
+      <div class="navbar-user">
+        <div class="user-avatar"><%= username.charAt(0).toUpperCase() %></div>
+        <div style="display: flex; flex-direction: column; font-size: 13px;">
+          <strong><%= username %></strong>
+          <small style="color: #666;"><%= email %></small>
+        </div>
+        <a href="/logout" class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px;">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h1>Welcome back, <%= username %>! ✈️</h1>
+      <p>Explore the world, track your travels, and discover amazing destinations with AI-powered insights.</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Countries Visited</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">195+</div>
+          <div class="stat-label">Countries to Explore</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">Featured Destinations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Possibilities</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Features Section -->
+    <div class="section" id="features">
+      <h2 class="features-title">Explore Your Dashboard</h2>
+      <div class="features-grid">
+        
+        <!-- Feature 1: Travel Tracker -->
+        <div class="feature-card">
+          <span class="feature-icon">🗺️</span>
+          <h3>Track Your Travels</h3>
+          <p>Mark the countries you've visited on an interactive world map. Keep a complete record of your travel adventures and share your journey with friends.</p>
+          <div class="btn-group">
+            <a href="/" class="btn">Go to Map</a>
+          </div>
+        </div>
+
+        <!-- Feature 2: Tourism Guide -->
+        <div class="feature-card">
+          <span class="feature-icon">🏖️</span>
+          <h3>Explore Destinations</h3>
+          <p>Discover detailed information about countries worldwide. Browse attractions, landmarks, and get personalized travel recommendations based on your interests.</p>
+          <div class="btn-group">
+            <a href="/travel-guide" class="btn">Explore Now</a>
+          </div>
+        </div>
+
+        <!-- Feature 3: AI Guide -->
+        <div class="feature-card">
+          <span class="feature-icon">🤖</span>
+          <h3>AI Travel Assistant</h3>
+          <p>Chat with our intelligent AI guide powered by advanced language models. Get instant answers, travel tips, and personalized recommendations for any destination.</p>
+          <div class="btn-group">
+            <a href="/travel-guide" class="btn">Chat with AI</a>
+          </div>
+        </div>
+
+        <!-- Feature 4: Voice Guide -->
+        <div class="feature-card">
+          <span class="feature-icon">🎵</span>
+          <h3>Voice Narration</h3>
+          <p>Listen to professional voice narration of travel guides and tourism information. Experience destinations through immersive audio descriptions in multiple voices.</p>
+          <div class="btn-group">
+            <a href="/travel-guide" class="btn">Listen Guide</a>
+          </div>
+        </div>
+
+        <!-- Feature 5: Image Gallery -->
+        <div class="feature-card">
+          <span class="feature-icon">📸</span>
+          <h3>Visual Gallery</h3>
+          <p>Browse high-quality photography of destinations worldwide. See stunning landscapes, landmarks, and cultural sites from professional photographers.</p>
+          <div class="btn-group">
+            <a href="/travel-guide" class="btn">View Gallery</a>
+          </div>
+        </div>
+
+        <!-- Feature 6: Trip Planning -->
+        <div class="feature-card">
+          <span class="feature-icon">📅</span>
+          <h3>Trip Planner</h3>
+          <p>Plan your perfect trip with our AI-powered itinerary generator. Get day-by-day schedules, budget estimates, and practical travel advice for any destination.</p>
+          <div class="btn-group">
+            <a href="/travel-guide" class="btn">Plan Trip</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AI Features Details -->
+    <div class="ai-features">
+      <h2>🚀 Advanced AI Features</h2>
+      
+      <div class="ai-grid">
+        
+        <!-- AI Guide Detail -->
+        <div class="ai-card">
+          <h4>🤖 Intelligent AI Guide</h4>
+          <span class="feature-badge">Powered by Ollama</span>
+          <p>Our advanced AI engine provides real-time answers about any destination. Ask about attractions, local customs, best times to visit, and get personalized suggestions.</p>
+          <p><strong>Features:</strong></p>
+          <ul style="margin: 10px 0; padding-left: 20px; font-size: 12px;">
+            <li>Real-time conversation</li>
+            <li>Context-aware responses</li>
+            <li>Travel planning assistance</li>
+            <li>Cultural insights</li>
+          </ul>
+        </div>
+
+        <!-- Voice Guide Detail -->
+        <div class="ai-card">
+          <h4>🎵 Professional Voice Narration</h4>
+          <span class="feature-badge">By ElevenLabs</span>
+          <p>Listen to high-quality, natural-sounding narration of travel guides. Available in multiple voices and languages for a truly immersive experience.</p>
+          <p><strong>Features:</strong></p>
+          <ul style="margin: 10px 0; padding-left: 20px; font-size: 12px;">
+            <li>Multiple voice options</li>
+            <li>Natural pronunciation</li>
+            <li>Language support</li>
+            <li>Downloadable audio</li>
+          </ul>
+        </div>
+
+        <!-- Image Service Detail -->
+        <div class="ai-card">
+          <h4>📸 Smart Image Search</h4>
+          <span class="feature-badge">From Unsplash</span>
+          <p>Discover stunning photography of destinations worldwide. High-resolution, royalty-free images help you visualize your next adventure.</p>
+          <p><strong>Features:</strong></p>
+          <ul style="margin: 10px 0; padding-left: 20px; font-size: 12px;">
+            <li>High-quality photos</li>
+            <li>Attraction-specific images</li>
+            <li>Seasonal galleries</li>
+            <li>Photographer credits</li>
+          </ul>
+        </div>
+
+        <!-- Trip Planning Detail -->
+        <div class="ai-card">
+          <h4>📅 Intelligent Trip Planning</h4>
+          <span class="feature-badge">AI-Powered</span>
+          <p>Create detailed multi-day itineraries tailored to your preferences. Get budget estimates, activity suggestions, and timing recommendations for the perfect trip.</p>
+          <p><strong>Features:</strong></p>
+          <ul style="margin: 10px 0; padding-left: 20px; font-size: 12px;">
+            <li>Customizable itineraries</li>
+            <li>Budget planning</li>
+            <li>Activity recommendations</li>
+            <li>Timing suggestions</li>
+          </ul>
+        </div>
+
+        <!-- Travel Tips Detail -->
+        <div class="ai-card">
+          <h4>📚 Curated Travel Tips</h4>
+          <span class="feature-badge">Expert Advice</span>
+          <p>Access comprehensive travel guides organized by category. Learn about packing, safety, local culture, dining, transportation, and more for any destination.</p>
+          <p><strong>Categories:</strong></p>
+          <ul style="margin: 10px 0; padding-left: 20px; font-size: 12px;">
+            <li>Packing guides</li>
+            <li>Safety information</li>
+            <li>Cultural insights</li>
+            <li>Dining & cuisine</li>
+          </ul>
+        </div>
+
+        <!-- Recommendations Detail -->
+        <div class="ai-card">
+          <h4>⭐ Smart Recommendations</h4>
+          <span class="feature-badge">Personalized</span>
+          <p>Get destination recommendations based on your budget, interests, and duration. Discover the perfect place for your next adventure tailored to your preferences.</p>
+          <p><strong>Customization:</strong></p>
+          <ul style="margin: 10px 0; padding-left: 20px; font-size: 12px;">
+            <li>Budget filtering</li>
+            <li>Interest matching</li>
+            <li>Duration planning</li>
+            <li>Season selection</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section">
+      <h2 class="features-title">⚡ Quick Access</h2>
+      <div class="quick-actions-container">
+        <a href="/" class="btn">📍 Track Countries</a>
+        <a href="/travel-guide" class="btn">🌍 Explore Now</a>
+        <a href="/travel-guide" class="btn">🎤 Voice Guide</a>
+        <a href="/travel-guide" class="btn">💬 AI Chat</a>
+        <a href="/travel-guide" class="btn">🗺️ Plan Trip</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Left Side Voice Agent Panel -->
+  <div id="voiceAgentPanel" style="position: fixed; left: 0; top: 70px; width: 320px; height: calc(100vh - 70px); background: white; box-shadow: 5px 0 20px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; z-index: 500; animation: slideInLeft 0.4s ease;">
+    
+    <!-- Panel Header -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid rgba(255,255,255,0.1);">
+      <h3 style="margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px;">🤖 AI Travel Guide</h3>
+      <button onclick="toggleVoicePanel()" style="background: none; border: none; color: white; font-size: 20px; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">◯</button>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display: flex; border-bottom: 1px solid #e0e0e0; background: #f8f9fa;">
+      <button onclick="switchVoiceTab('tips')" class="voice-tab-btn active" style="flex: 1; padding: 12px 8px; background: none; border: none; cursor: pointer; font-weight: 600; color: #666; border-bottom: 3px solid transparent; transition: all 0.3s; font-size: 13px;">💡 Tips</button>
+      <button onclick="switchVoiceTab('voice')" class="voice-tab-btn" style="flex: 1; padding: 12px 8px; background: none; border: none; cursor: pointer; font-weight: 600; color: #666; border-bottom: 3px solid transparent; transition: all 0.3s; font-size: 13px;">🎵 Voice</button>
+      <button onclick="switchVoiceTab('explore')" class="voice-tab-btn" style="flex: 1; padding: 12px 8px; background: none; border: none; cursor: pointer; font-weight: 600; color: #666; border-bottom: 3px solid transparent; transition: all 0.3s; font-size: 13px;">🌍 Explore</button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div style="flex: 1; overflow-y: auto; padding: 15px;">
+      
+      <!-- Tips Tab -->
+      <div id="voiceTips" class="voice-tab-content" style="display: block;">
+        <div style="background: #f0f2f5; border-radius: 8px; padding: 15px;">
+          <h4 style="margin: 0 0 12px 0; color: #333;">Travel Tips</h4>
+          <ul style="margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; color: #555;">
+            <li>Check visa requirements before booking</li>
+            <li>Best time to visit varies by season</li>
+            <li>Local customs enhance your experience</li>
+            <li>Pack essentials based on climate</li>
+            <li>Budget planning saves money</li>
+            <li>Use local transportation when possible</li>
+            <li>Try authentic local cuisine</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Voice Tab -->
+      <div id="voiceVoice" class="voice-tab-content" style="display: none; height: 100%; display: flex; flex-direction: column;">
+        <!-- Call Status -->
+        <div id="voiceCallStatus" style="background: #e8f5e9; border: 2px solid #4caf50; border-radius: 8px; padding: 12px; margin-bottom: 12px; text-align: center;">
+          <p style="margin: 0 0 5px 0; color: #2e7d32; font-weight: 700; font-size: 13px;">
+            <span id="callStatusDot" style="display: inline-block; width: 8px; height: 8px; background: #4caf50; border-radius: 50%; animation: pulse 2s infinite; margin-right: 8px;"></span>
+            <span id="callStatusText">CALL ACTIVE – Agent Ready</span>
+          </p>
+          <p style="margin: 0; color: #558b2f; font-size: 11px;">🎤 Tap to start speaking...</p>
+        </div>
+
+        <!-- Error Messages -->
+        <div id="voiceError" style="background: #ffebee; border: 2px solid #f56565; border-radius: 8px; padding: 10px; display: none; margin-bottom: 12px;">
+          <p id="voiceErrorText" style="margin: 0; color: #c00; font-size: 12px; font-weight: 600;"></p>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="voiceConversation" style="flex: 1; background: white; border-radius: 8px; padding: 12px; margin-bottom: 12px; overflow-y: auto; border: 1px solid #e0e0e0;">
+          <div id="voiceNoMessages" style="text-align: center; color: #999; padding: 20px 10px; font-size: 12px;">
+            No messages yet. Click Record to start.
+          </div>
+          <div id="voiceCallMessages" style="display: none;"></div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+          <button onclick="startVoiceRecognition()" id="recordVoiceBtn" style="flex: 1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13px;">
+            🎤 Record
+          </button>
+          <button onclick="endVoiceConversation()" id="endVoiceBtn" style="flex: 1; background: white; color: #f56565; border: 2px solid #f56565; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13px;">
+            ✕ End Call
+          </button>
+        </div>
+
+        <!-- Status Message -->
+        <div id="voiceRecognitionStatus" style="background: #fff9e6; border: 1px solid #ffc107; border-radius: 6px; padding: 10px; text-align: center; display: none;">
+          <p id="voiceRecognitionStatusText" style="margin: 0; color: #856404; font-size: 11px; font-weight: 600;">Ready to listen. Tap to speak again.</p>
+        </div>
+
+        <!-- Explore Link -->
+        <div style="margin-top: 10px; text-align: center;">
+          <a href="/travel-guide" style="color: #667eea; text-decoration: none; font-weight: 600; font-size: 12px;">👉 Explore Full Travel Guide →</a>
+        </div>
+
+        <!-- Hidden audio element for playback -->
+        <audio id="voiceResponseAudio" style="display: none;"></audio>
+      </div>
+
+      <!-- Explore Tab -->
+      <div id="voiceExplore" class="voice-tab-content" style="display: none;">
+        <div style="background: #f0f2f5; border-radius: 8px; padding: 15px;">
+          <h4 style="margin: 0 0 12px 0; color: #333;">Generate Guide</h4>
+          
+          <div style="margin-bottom: 12px;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: 12px;">Destination:</label>
+            <input id="destinationInput" type="text" placeholder="e.g., Paris..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; box-sizing: border-box;" />
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: 12px;">Topic:</label>
+            <textarea id="guideTopicInput" placeholder="What to know..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; min-height: 60px; box-sizing: border-box; resize: none; font-family: inherit;"></textarea>
+          </div>
+
+          <button onclick="generateVoiceGuide()" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;">
+            🎤 Generate
+          </button>
+
+          <div id="generatedAudio" style="display: none; margin-top: 12px;">
+            <audio id="guideAudio" controls style="width: 100%; max-height: 40px;"></audio>
+          </div>
+
+          <div id="generateStatus" style="margin-top: 12px; padding: 10px; background: white; border-radius: 6px; display: none; border-left: 4px solid #667eea;">
+            <p id="generateStatusText" style="margin: 0; color: #667eea; font-size: 11px;"></p>
+          </div>
+        </div>
+        
+        <div style="margin-top: 15px; text-align: center; padding: 10px; background: #fff9e6; border-radius: 6px;">
+          <a href="/travel-guide" style="color: #667eea; text-decoration: none; font-weight: 600; font-size: 12px;">👉 Explore Full Travel Guide →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Slide-in animation -->
+  <style>
+    @keyframes slideInLeft {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>🌍 Travel Tracker © 2026 | Track your adventures, explore the world with AI insights</p>
+    <p>Powered by <strong>OpenAI, ElevenLabs, Unsplash & Ollama</strong></p>
+  </div>
+
+  <script>
+    // Toggle voice panel
+    function toggleVoicePanel() {
+      const panel = document.getElementById('voiceAgentPanel');
+      if (panel.style.width === '0px') {
+        panel.style.width = '320px';
+      } else {
+        panel.style.width = '0px';
+      }
+    }
+
+    // Voice Agent Tab Functions
+    function switchVoiceTab(tab) {
+      // Hide all tabs
+      document.getElementById('voiceTips').style.display = 'none';
+      document.getElementById('voiceVoice').style.display = 'none';
+      document.getElementById('voiceExplore').style.display = 'none';
+
+      // Remove active class from all buttons
+      document.querySelectorAll('.voice-tab-btn').forEach(btn => {
+        btn.style.borderBottomColor = 'transparent';
+        btn.style.color = '#666';
+      });
+
+      // Show selected tab
+      const tabMap = {
+        'tips': 'voiceTips',
+        'voice': 'voiceVoice',
+        'explore': 'voiceExplore'
+      };
+
+      if (tabMap[tab]) {
+        document.getElementById(tabMap[tab]).style.display = 'block';
+      }
+
+      // Set active button style
+      if (event && event.target) {
+        event.target.style.borderBottomColor = '#667eea';
+        event.target.style.color = '#667eea';
+      }
+    }
+
+    // Voice Recognition Setup
+    let isVoiceCallActive = false;
+    let isListening = false;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    // Check browser support and initialize
+    if (SpeechRecognition) {
+      try {
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = function() {
+          isListening = true;
+          console.log('Speech recognition started');
+          updateVoiceStatus('Listening...', '#667eea');
+          document.getElementById('recordVoiceBtn').style.background = '#f56565';
+          document.getElementById('recordVoiceBtn').innerText = '⏹ Stop';
+        };
+
+        recognition.onresult = function(event) {
+          console.log('Speech result received:', event.results);
+          const transcript = Array.from(event.results)
+            .map(result => result[0].transcript)
+            .join('');
+
+          console.log('Transcript:', transcript);
+
+          if (event.results[0].isFinal && transcript.trim()) {
+            isListening = false;
+            processUserVoiceInput(transcript);
+          }
+        };
+
+        recognition.onerror = function(event) {
+          console.error('Speech recognition error:', event.error);
+          isListening = false;
+          
+          let errorMsg = 'Microphone error: ' + event.error;
+          if (event.error === 'network') {
+            errorMsg = '⚠️ Network error. Check your connection.';
+          } else if (event.error === 'not-allowed') {
+            errorMsg = '⚠️ Microphone access denied. Allow access in browser settings.';
+          } else if (event.error === 'no-speech') {
+            errorMsg = '⚠️ No speech detected. Try again.';
+          }
+          
+          showVoiceError(errorMsg);
+          document.getElementById('recordVoiceBtn').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+          document.getElementById('recordVoiceBtn').innerText = '🎤 Record';
+        };
+
+        recognition.onend = function() {
+          console.log('Speech recognition ended');
+          isListening = false;
+          if (isVoiceCallActive) {
+            document.getElementById('recordVoiceBtn').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            document.getElementById('recordVoiceBtn').innerText = '🎤 Record';
+          }
+        };
+      } catch (error) {
+        console.error('Failed to initialize speech recognition:', error);
+      }
+    } else {
+      console.warn('Speech Recognition API not supported');
+    }
+
+    // Start voice recognition
+    async function startVoiceRecognition() {
+      if (!recognition) {
+        showVoiceError('⚠️ Speech recognition not supported in this browser. Use Chrome, Edge, or Safari.');
+        return;
+      }
+
+      if (!isVoiceCallActive) {
+        isVoiceCallActive = true;
+        // Clear previous messages
+        document.getElementById('voiceCallMessages').innerHTML = '';
+        document.getElementById('voiceNoMessages').style.display = 'none';
+        document.getElementById('voiceCallMessages').style.display = 'block';
+      }
+
+      // Clear error
+      document.getElementById('voiceError').style.display = 'none';
+
+      if (isListening) {
+        recognition.abort();
+        isListening = false;
+        document.getElementById('recordVoiceBtn').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        document.getElementById('recordVoiceBtn').innerText = '🎤 Record';
+        return;
+      }
+
+      try {
+        console.log('Starting speech recognition...');
+        recognition.start();
+      } catch (error) {
+        console.log('Recognition error:', error);
+        showVoiceError('Could not start listening. Try again.');
+      }
+    }
+
+    // Process voice input
+    async function processUserVoiceInput(transcript) {
+      console.log('Processing voice input:', transcript);
+      
+      // Add user message
+      const messagesDiv = document.getElementById('voiceCallMessages');
+      const userMsgDiv = document.createElement('div');
+      userMsgDiv.style.cssText = 'background: #667eea; color: white; padding: 10px; border-radius: 8px; margin-bottom: 10px; text-align: right; font-size: 12px;';
+      userMsgDiv.innerHTML = `<strong>You:</strong> ${transcript}`;
+      messagesDiv.appendChild(userMsgDiv);
+      messagesDiv.parentElement.scrollTop = messagesDiv.parentElement.scrollHeight;
+
+      updateVoiceStatus('Processing your request...', '#667eea');
+
+      try {
+        // Send to AI API
+        const aiResponse = await fetch('/api/guide/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: transcript })
+        });
+
+        if (!aiResponse.ok) {
+          throw new Error(`API error: ${aiResponse.status}`);
+        }
+
+        const aiData = await aiResponse.json();
+        console.log('AI response:', aiData);
+
+        if (aiData.success && aiData.guide) {
+          // Add agent message
+          const agentMsgDiv = document.createElement('div');
+          agentMsgDiv.style.cssText = 'background: #f0f2f5; color: #333; padding: 10px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #667eea; font-size: 12px;';
+          agentMsgDiv.innerHTML = `<strong>🤖 Agent:</strong> ${aiData.guide}`;
+          messagesDiv.appendChild(agentMsgDiv);
+          messagesDiv.parentElement.scrollTop = messagesDiv.parentElement.scrollHeight;
+
+          // Generate voice for response
+          generateVoiceResponse(aiData.guide);
+        } else {
+          showVoiceError('Could not get response: ' + (aiData.error || 'Unknown error'));
+          updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+        }
+      } catch (error) {
+        console.error('Error processing voice input:', error);
+        showVoiceError('Error: ' + error.message);
+        updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+      }
+    }
+
+    // Generate voice response
+    async function generateVoiceResponse(text) {
+      try {
+        updateVoiceStatus('Generating voice response...', '#667eea');
+        console.log('Generating voice for:', text);
+
+        const voiceResponse = await fetch('/api/voice-guide', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text })
+        });
+
+        if (!voiceResponse.ok) {
+          throw new Error(`Voice API error: ${voiceResponse.status}`);
+        }
+
+        const voiceData = await voiceResponse.json();
+        console.log('Voice response data:', voiceData);
+        console.log('Audio format:', voiceData.mimeType);
+        console.log('Generation method:', voiceData.method);
+
+        if (voiceData.success && voiceData.audio) {
+          console.log('Playing audio from:', voiceData.method);
+          
+          const audio = document.getElementById('voiceResponseAudio');
+          
+          // Set audio source with proper mime type
+          audio.src = voiceData.audio;
+          audio.type = voiceData.mimeType || 'audio/mpeg';
+          
+          // Ensure audio volume is set
+          audio.volume = 1.0;
+          
+          // Log when audio can play
+          audio.oncanplay = function() {
+            console.log('Audio ready to play');
+          };
+          
+          // Handle audio ended
+          audio.onended = function() {
+            console.log('Audio playback ended, ready for next message');
+            updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+          };
+          
+          // Handle audio errors
+          audio.onerror = function(err) {
+            console.error('Audio playback error:', err, audio.error);
+            updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+          };
+          
+          // Handle abort
+          audio.onabort = function() {
+            console.log('Audio playback aborted');
+          };
+          
+          // Attempt to play with proper error handling
+          const playPromise = audio.play();
+          
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                console.log('✓ Audio playback started successfully');
+                updateVoiceStatus('🔊 Listening to agent response...', '#667eea');
+              })
+              .catch(err => {
+                console.error('Audio playback failed:', err.message, err.name);
+                // If autoplay blocked, show user message
+                if (err.name === 'NotAllowedError') {
+                  console.log('Autoplay blocked - browser policy');
+                  updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+                } else if (err.name === 'NotSupportedError') {
+                  console.error('Audio format not supported');
+                  updateVoiceStatus('Audio format not supported. Ready to listen again.', '#4caf50');
+                } else {
+                  updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+                }
+              });
+          }
+        } else {
+          console.log('Voice generation status:', voiceData.success);
+          console.log('Voice error:', voiceData.error);
+          updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+        }
+      } catch (error) {
+        console.error('Error generating voice response:', error);
+        showVoiceError('Could not generate voice: ' + error.message);
+        updateVoiceStatus('Ready to listen. Tap to speak again.', '#4caf50');
+      }
+    }
+
+    // Update voice status
+    function updateVoiceStatus(message, color) {
+      const statusDiv = document.getElementById('voiceRecognitionStatus');
+      const statusText = document.getElementById('voiceRecognitionStatusText');
+      statusText.innerText = message;
+      statusDiv.style.display = 'block';
+      statusDiv.style.borderColor = color;
+      statusDiv.style.background = color === '#4caf50' ? '#e8f5e9' : (color === '#f56565' ? '#ffebee' : '#fff9e6');
+      statusText.style.color = color;
+      console.log('Status updated:', message, color);
+    }
+
+    // Show voice error
+    function showVoiceError(message) {
+      const errorDiv = document.getElementById('voiceError');
+      const errorText = document.getElementById('voiceErrorText');
+      errorText.innerText = message;
+      errorDiv.style.display = 'block';
+      console.error('Voice error:', message);
+    }
+
+    // End voice conversation
+    function endVoiceConversation() {
+      if (recognition && isListening) {
+        recognition.abort();
+      }
+      isVoiceCallActive = false;
+      isListening = false;
+      document.getElementById('recordVoiceBtn').style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+      document.getElementById('recordVoiceBtn').innerText = '🎤 Record';
+      updateVoiceStatus('Call ended. Start a new call to continue.', '#f56565');
+      
+      // Clear messages on end call
+      setTimeout(() => {
+        document.getElementById('voiceCallMessages').innerHTML = '';
+        document.getElementById('voiceNoMessages').style.display = 'block';
+        document.getElementById('voiceCallMessages').style.display = 'none';
+        document.getElementById('voiceRecognitionStatus').style.display = 'none';
+        document.getElementById('voiceError').style.display = 'none';
+      }, 2000);
+    }
+
+    // Generate Voice Guide
+    async function generateVoiceGuide() {
+      const destination = document.getElementById('destinationInput').value.trim();
+      const topic = document.getElementById('guideTopicInput').value.trim();
+
+      if (!destination) {
+        alert('Please enter a destination');
+        return;
+      }
+
+      const text = `Tell me about ${destination}. ${topic ? 'Specifically: ' + topic : 'What are the best places to visit?'}`;
+
+      const statusDiv = document.getElementById('generateStatus');
+      const statusText = document.getElementById('generateStatusText');
+      const audioDiv = document.getElementById('generatedAudio');
+      const audio = document.getElementById('guideAudio');
+      const generateBtn = event.target;
+
+      statusText.innerHTML = '⏳ Generating voice...';
+      statusDiv.style.display = 'block';
+      statusDiv.style.borderLeftColor = '#667eea';
+      audioDiv.style.display = 'none';
+      generateBtn.disabled = true;
+      generateBtn.style.opacity = '0.6';
+
+      try {
+        console.log('Sending request to /api/voice-guide', { text, destination });
+        
+        const response = await fetch('/api/voice-guide', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text, country: destination })
+        });
+
+        console.log('Voice guide response:', response);
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        console.log('Voice guide data:', data);
+
+        if (data.success && data.audio) {
+          audio.src = data.audio;
+          audioDiv.style.display = 'block';
+          statusText.innerHTML = '✅ Voice ready! Click play →';
+          statusDiv.style.borderLeftColor = '#48bb78';
+          
+          // Auto-play
+          setTimeout(() => {
+            audio.play().catch(err => {
+              console.warn('Auto-play prevented, user must click play button');
+            });
+          }, 500);
+        } else if (data.success) {
+          // Success but maybe demo audio
+          console.log('Partial success:', data);
+          audio.src = data.audio || 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==';
+          audioDiv.style.display = 'block';
+          statusText.innerHTML = '✅ Voice generated (demo)';
+          statusDiv.style.borderLeftColor = '#48bb78';
+        } else {
+          const errorMsg = data.error || data.message || 'Voice generation failed';
+          statusText.innerHTML = '⚠️ ' + errorMsg;
+          statusDiv.style.borderLeftColor = '#ffc107';
+          console.error('Generation error:', data);
+        }
+      } catch (error) {
+        console.error('Voice generation error:', error);
+        statusText.innerHTML = '❌ Error: ' + error.message;
+        statusDiv.style.borderLeftColor = '#f56565';
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.style.opacity = '1';
+      }
+    }
+
+    // Initialize tabs on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set first tab active
+      const firstTab = document.querySelector('.voice-tab-btn');
+      if (firstTab) {
+        firstTab.style.borderBottomColor = '#667eea';
+        firstTab.style.color = '#667eea';
+      }
+    });
+  </script>
+
+</body>
+</html>
